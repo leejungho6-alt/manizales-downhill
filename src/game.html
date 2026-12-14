@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="콜롬비아 마니살레스 골목과 계단을 달리는 1.25km 3D 산악자전거 타임 트라이얼. 1인칭과 3인칭을 전환하며 달려보세요.">
+<meta name="theme-color" content="#111e25">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111e25'/%3E%3Cpath fill='%23f5c650' d='M4 49 27 15h9L13 49zm15 0L42 15h9L28 49zm15 0 15-22 12 22H51l-3-8-6 8z'/%3E%3C/svg%3E">
+<title>Manizales Downhill — 마니살레스 도심 다운힐</title>
+<style>/*STYLE*/</style></head>
+<body data-mode="boot">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6.5h3L9 4h6l2 2.5h3A2 2 0 0 1 22 8.5v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M19 21v-8a5 5 0 0 0-5-5H4m5-5L4 8l5 5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M5 21v-8a5 5 0 0 1 5-5h10m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-jump" viewBox="0 0 24 24"><path d="M2 20h12V9L2 20ZM5 11l7-7h9m-4-3 4 3-4 4"/></symbol>
+<symbol id="i-stairs" viewBox="0 0 24 24"><path d="M2 6h5v4h5v4h5v4h5"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M4 20c12 0 16-4 16-16M4 14c6 0 10-4 10-10"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+<symbol id="i-track" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M3 6v13h18L3 6ZM15 4l6 5m0-4v4h-4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h11a6 6 0 1 1 0 12H9"/></symbol>
+<symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v9H4m5-5-5 5 5 5"/></symbol>
+</svg>
+<canvas id="view" aria-label="마니살레스 다운힐 3D 경기장"></canvas>
+<div id="veil"></div><div id="wash"></div>
+<header>
+ <div id="mark"><svg viewBox="0 0 64 41" aria-hidden="true"><path fill="currentColor" d="M0 36 25 3h11L11 36zm17 0L42 3h11L28 36zm17 0 18-24 11 24H52l-3-8-6 8z"/></svg>
+ <strong>URBAN DH</strong><span id="district">MANIZALES</span></div>
+ <nav>
+  <button id="perspective" title="시점 전환 (C)" aria-label="시점 전환"><svg class="ic"><use href="#i-camera"/></svg><span id="camera-name">3인칭</span><kbd>C</kbd></button>
+  <button id="volume" title="소리 켜기 / 끄기 (M)" aria-label="소리 끄기"><svg class="ic"><use id="volume-ico" href="#i-speaker"/></svg></button>
+  <button id="screen" title="전체 화면 (F)" aria-label="전체 화면"><svg class="ic"><use href="#i-full"/></svg></button>
+  <button id="pause" title="일시정지 (Esc)" aria-label="일시정지"><svg class="ic"><use href="#i-pause"/></svg></button>
+ </nav>
+</header>
+<main id="start">
+ <div class="country"><i></i> COLOMBIA <b>/</b> CALDAS</div>
+ <h1>MANIZALES<br><em>DOWNHILL</em></h1>
+ <div class="stats">
+  <span><svg class="ic"><use href="#i-track"/></svg>1.25 km</span>
+  <span><svg class="ic"><use href="#i-drop"/></svg>고도차 121 m</span>
+  <span><svg class="ic"><use href="#i-jump"/></svg>점프 6개</span>
+ </div>
+ <div class="actions"><button id="go" class="cta"><svg class="ic"><use href="#i-play"/></svg>라이딩 시작<svg class="ic enter"><use href="#i-enter"/></svg></button><button id="open-map"><svg class="ic"><use href="#i-map"/></svg>코스 보기</button></div>
+ <div id="best"></div>
+</main>
+<section id="hud">
+ <div id="clock"><span id="time">00:00.00</span><div id="split"></div></div>
+ <div id="warning"><svg class="ic"><use id="warn-icon" href="#i-left"/></svg><span><b id="warn-name"></b> <strong id="warn-distance"></strong></span></div>
+ <div id="speed"><div class="digits"><span id="kmh">0</span><em>km/h</em></div><div id="meter"><i></i></div><div id="readout"><span id="surface">계단</span><b id="grade">−12%</b></div></div>
+ <div id="message"></div>
+</section>
+<div id="profile">
+ <div class="ends"><span id="pfrom">CERVANTES</span><span id="pto">ARRAYANES</span></div>
+ <svg id="chart" viewBox="-6 -5 332 85" preserveAspectRatio="none">
+  <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffcb28" stop-opacity=".38"/><stop offset="1" stop-color="#ffcb28" stop-opacity=".02"/></linearGradient></defs>
+  <path id="area" fill="url(#fill)"/><path id="line" fill="none" stroke="#ffcf36" stroke-width="2.2"/><path id="finished" fill="none" stroke="white" stroke-width="2"/>
+  <circle r="3.3" cx="0" cy="2" fill="#ffd239"/><circle r="3.3" cx="320" cy="71" fill="#ffcf36"/>
+  <circle id="point" r="5" fill="white" stroke="#392f19" stroke-width="2"/>
+ </svg>
+ <div class="elev"><span id="elev">2,106 m</span><span id="remaining">1,985 m</span></div>
+</div>
+<footer id="keys"><div><kbd>W</kbd>가속</div><div><kbd>S</kbd>제동</div><div><kbd>A</kbd><kbd>D</kbd>조향</div><div><kbd>Space</kbd>점프</div><div><kbd>R</kbd>재시작</div></footer>
+<div id="touch">
+ <div><button data-key="ArrowLeft" aria-label="왼쪽">‹</button><button data-key="ArrowRight" aria-label="오른쪽">›</button></div>
+ <div><button data-key="Space">점프</button><button data-key="ArrowDown">제동</button><button class="gas" data-key="ArrowUp">가속</button></div>
+</div>
+<section id="mapbox" aria-label="코스 지도 및 구간 연습" role="dialog" aria-modal="true">
+ <div class="mapcard">
+ <canvas id="districtMap" aria-label="세르반테스에서 아라야네스까지 이어지는 예상 주행 경로"></canvas>
+ <div class="selection">
+  <button id="close-map" aria-label="지도 닫기">×</button>
+  <div class="country"><i></i>MANIZALES</div>
+  <h2>코스 선택</h2>
+  <p>첫 구간부터 완주하면 최고 기록이 저장됩니다.</p>
+  <div id="sectors"></div>
+  <p id="selection"></p>
+  <button id="section-go" class="cta">전체 코스 시작</button>
+  <small class="source">경로와 고도는 영상 및 지도 자료를 바탕으로 추정했습니다.<br>
+   <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자</a> · Mapzen / USGS · Esri World Imagery 참조</small>
+ </div>
+ </div>
+</section>
+<section id="dialog">
+ <div class="modal">
+ <div class="country"><i></i>MANIZALES <b>/</b> COLOMBIA</div>
+ <h2 id="modalTitle">일시정지</h2>
+ <div id="results"></div>
+ <div id="control-guide">W 가속　 S 제동　 A · D 조향　 스페이스 점프　 C 시점　 H 계기판</div>
+ <button id="resume" class="cta">계속 달리기</button>
+ <button id="restart">처음부터 다시 타기</button><button id="home">시작 화면</button>
+ </div>
+</section>
+<div id="loading"><strong>MANIZALES</strong><span id="loading-msg">코스를 준비하고 있습니다</span></div>
+<noscript>이 게임을 실행하려면 JavaScript를 허용해 주세요.</noscript>
+<script>
+window.addEventListener('error',e=>{document.getElementById('loading-msg').textContent='실행 오류 · '+e.message})
+window.addEventListener('unhandledrejection',e=>{if(document.body.dataset.mode==='boot')document.getElementById('loading-msg').textContent='코스를 불러오지 못했습니다. 연결 상태를 확인하고 새로고침하세요.'})
+/*ENGINE*/
+</script>
+<!--
+/*THREE_LICENSE*/
+-->
+</body>
+</html>
