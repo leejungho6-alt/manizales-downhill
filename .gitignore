@@ -1,0 +1,12 @@
+# Local builds and user-specific state
+.DS_Store
+__pycache__/
+*.py[cod]
+*.blend
+*.blend[0-9]*
+*.zip
+*.mp4
+offline.html
+node_modules/
+.env
+.env.*
